@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1410">
+<title>سكة البيع</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1410;--card:#132019;--card2:#1a2b22;--line:#26402f;--ink:#e8f5ec;--soft:#9fb8a8;--lime:#a3e635;--limeInk:#132006;--red:#ff6b57;--ok:#4ade80}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Cairo,sans-serif;line-height:1.25;margin:0}
+h2{font-size:23px;margin-bottom:10px}h3{font-size:18px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font-size:21px;flex:1}
+.ib{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.badge{position:absolute;top:-4px;left:-4px;min-width:18px;height:18px;border-radius:4px;background:var(--red);color:#fff;font:700 12px/18px Cairo;display:none}
+main{padding:16px;max-width:720px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font:800 26px Cairo;color:var(--lime)}.stat span{font-size:13px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:112px;text-align:start;color:var(--ink);font:inherit;cursor:pointer}
+.tile .e{font-size:30px;display:block}.tile b{font-family:Cairo;font-size:17px;display:block}.tile small{color:var(--soft);font-size:13px}
+.tile.big{grid-column:1/-1;background:var(--lime);color:var(--limeInk);border:0}.tile.big small{color:var(--limeInk);opacity:.8}
+.back{background:none;border:0;color:var(--lime);font:600 16px "IBM Plex Sans Arabic";min-height:44px;padding:0;cursor:pointer;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}
+.q{font:800 21px/1.5 Cairo;margin:6px 0 12px}
+.tag{display:inline-block;font-size:13px;color:var(--limeInk);background:var(--lime);border-radius:8px;padding:1px 10px;font-weight:600}
+.ans{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:none}.ans.on{display:block}
+.say{background:var(--card2);border-inline-start:4px solid var(--lime);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+textarea{width:100%;min-height:76px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:16px "IBM Plex Sans Arabic";resize:vertical}
+.btn{font:700 17px Cairo;min-height:50px;padding:0 20px;border-radius:14px;border:0;background:var(--lime);color:var(--limeInk);cursor:pointer;width:100%;margin-top:12px}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.grades button{font:700 16px Cairo;min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.grades .g0{border-color:var(--red)}.grades .g2{border-color:var(--ok)}
+.grades small{display:block;font:400 12px "IBM Plex Sans Arabic";color:var(--soft)}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;color:var(--ink);text-align:start;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.opt.right{border-color:var(--ok);background:#1d3a26}.opt.wrong{border-color:var(--red);background:#3a1f1b}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px;flex-wrap:wrap}
+.timer{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin:8px 0}.timer i{display:block;height:100%;background:var(--lime);width:100%}
+.rail{display:flex;margin:6px 0 16px;position:relative}
+.rail:before{content:"";position:absolute;top:30px;right:14%;left:14%;height:5px;background:var(--line);border-radius:3px}
+.stn{flex:1;text-align:center;position:relative}.stn .d{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;background:var(--lime);color:var(--limeInk);display:grid;place-items:center;font-size:26px}
+.stn b{font-family:Cairo;font-size:15px;display:block}.stn span{font-size:12px;color:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:700 17px Cairo;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";margin-inline-start:auto;color:var(--lime)}details[open] summary:after{content:"－"}
+details>div{padding:0 16px 14px}details ul{margin:0;padding-inline-start:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--lime);font-family:Cairo}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.chk input{width:22px;height:22px;margin-top:4px;accent-color:var(--lime);flex:none}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cell{background:var(--card2);border:1px solid var(--line);border-radius:12px;min-height:64px;color:var(--ink);font:800 24px Cairo;cursor:pointer}
+.cell small{display:block;font:400 12px "IBM Plex Sans Arabic";color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:16px;left:16px;margin:auto;max-width:460px;background:var(--lime);color:var(--limeInk);border-radius:14px;padding:12px 16px;font-weight:700;z-index:20;display:none}
+.sheet{position:fixed;inset:0;background:#000a;z-index:15;display:none;align-items:flex-end}.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:720px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.wheel{height:250px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:12px;background:var(--bg);position:relative;margin:10px 0;scrollbar-width:none}
+.wheel div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font:800 24px Cairo;color:var(--soft)}.wheel div.sel{color:var(--lime)}
+.wheel .pad{scroll-snap-align:none}
+.prow{display:flex;gap:10px;align-items:center}.prow h3{flex:1;text-align:left}
+.done{width:auto;margin:0;min-height:44px}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:3px;background:var(--card2)}.dots i.b1{background:#3f6212}.dots i.b2{background:#65a30d}.dots i.b3{background:#84cc16}.dots i.b4{background:var(--lime)}
+</style>
+</head>
+<body>
+<header>
+ <button class="ib" id="home" aria-label="الرئيسية">🏠</button>
+ <h1>سكة البيع 🚉</h1>
+ <button class="ib" id="upd" aria-label="تحديث">⟳<span class="badge" id="badge">1</span></button>
+</header>
+<main>
+<section class="view on" id="v-home">
+ <div class="stats">
+  <div class="stat"><b id="sDue">0</b><span>كروت النهارده</span></div>
+  <div class="stat"><b id="sStreak">0</b><span>أيام متتالية 🔥</span></div>
+  <div class="stat"><b id="sMaster">0</b><span>كروت اتحفظت</span></div>
+ </div>
+ <div class="tiles">
+  <button class="tile big" data-go="review"><span class="e">🔁</span><b>مراجعة النهارده</b><small id="dueTxt"></small></button>
+  <button class="tile" data-go="drill"><span class="e">🎯</span><b>تمرين المواقف</b><small>اختار الميزة الواحدة</small></button>
+  <button class="tile" data-go="rush"><span class="e">⏱️</span><b>زحمة المحل</b><small>١٠ ثواني لكل عميل</small></button>
+  <button class="tile" data-go="map"><span class="e">🧠</span><b>الخريطة</b><small>السكة والقواعد</small></button>
+  <button class="tile" data-go="mine"><span class="e">✍️</span><b>جملي أنا</b><small>بأسلوبك انت</small></button>
+  <button class="tile" data-go="fit"><span class="e">📏</span><b>القياس</b><small>ديجيتال ولا ستوك</small></button>
+  <button class="tile" data-go="set"><span class="e">🔔</span><b>الإشعار والحفظ</b><small id="remTxt">ميعاد التذكير</small></button>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>تقدّم الكروت</h3><div class="dots" id="dots" style="margin-top:8px"></div><p class="note" style="margin:8px 0 0">كل مربع كارت، وكل ما يفتح لونه يبقى محفوظ أكتر.</p></div>
+</section>
+
+<section class="view" id="v-review">
+ <div class="meta"><span id="rProg"></span><span id="rBox"></span></div>
+ <div class="card" id="rCard"></div>
+</section>
+
+<section class="view" id="v-drill">
+ <div class="meta"><span id="dProg"></span><span id="dScore"></span></div>
+ <div class="timer" id="tWrap" style="display:none"><i id="tBar"></i></div>
+ <div class="card"><div class="note">العميل رد على سؤالك وقال:</div><div class="q" id="dCust"></div><div class="opts" id="dOpts"></div><div class="ans" id="dFb"></div></div>
+ <button class="btn" id="dNext">التالي ⬅</button>
+</section>
+
+<section class="view" id="v-map">
+ <h2>السكة الثابتة</h2>
+ <div class="rail"><div class="stn"><div class="d">❓</div><b>سؤال واحد</b><span>عن استخدامه</span></div><div class="stn"><div class="d">🔗</div><b>ميزة واحدة</b><span>مربوطة بإجابته</span></div><div class="stn"><div class="d">✋</div><b>توصية واسكت</b><span>وسيبه يرد</span></div></div>
+ <div class="say">⭐ أقصى حاجة ٣ مميزات. الباقي يفضل في دماغك لحد ما العميل يسأل.</div>
+ <div id="mapAcc"></div>
+</section>
+
+<section class="view" id="v-mine">
+ <h2>جملي أنا ✍️</h2>
+ <p class="note">اكتب جملة التوصية بكلامك انت. الجملة اللي بتطلعها من دماغك بتفتكرها أكتر بكتير من اللي بتقراها، وهتظهرلك في المراجعة والتمرين.</p>
+ <div id="mineList"></div>
+</section>
+
+<section class="view" id="v-fit">
+ <h2>تشيك ليست القياس 📏</h2>
+ <div class="say" style="border-color:var(--red)">⚠️ عوّض مرة واحدة: يا تنزّل الارتفاع، يا تكتب البانتو. مش الاتنين.</div>
+ <div class="card"><table><thead><tr><th>العدسة</th><th>الارتفاع</th><th>البانتو</th></tr></thead><tbody>
+  <tr><td>ستوك جاهزة</td><td>نزّل ١ مم لكل ٢°</td><td>ما تكتبوش</td></tr>
+  <tr><td>ديجيتال وفري فورم</td><td>على مركز الحدقة</td><td>اكتب الفعلي</td></tr>
+  <tr><td>بروجرسف</td><td>علامة التركيب على الحدقة</td><td>اكتب الفعلي</td></tr></tbody></table></div>
+ <div class="chk" id="chk"></div>
+ <button class="btn ghost" id="chkReset">مسح العلامات لعميل جديد</button>
+</section>
+
+<section class="view" id="v-set">
+ <h2>الإشعار اليومي 🔔</h2>
+ <p class="note" id="remNote">اختار ميعاد التذكير، والتطبيق هيفكرك كل يوم.</p>
+ <div class="cells"><button class="cell" id="cH"><small>الساعة</small><span></span></button><button class="cell" id="cM"><small>الدقيقة</small><span></span></button><button class="cell" id="cOn"><small>الحالة</small><span></span></button></div>
+ <h2 style="margin-top:24px">نسخة احتياطية 💾</h2>
+ <p class="note">تقدّمك محفوظ على الموبايل. انسخ الكود واحفظه عندك، ولو غيّرت الموبايل الصقه هنا.</p>
+ <button class="btn ghost" id="bkCopy">انسخ كود التقدّم</button>
+ <textarea id="bkIn" placeholder="الصق الكود هنا" style="margin-top:12px"></textarea>
+ <button class="btn ghost" id="bkLoad">استرجع التقدّم</button>
+ <details style="margin-top:20px"><summary>🔬 ليه الطريقة دي بتنفع؟</summary><div><ul>
+  <li><b>التكرار المتباعد:</b> مراجعة على فترات بتكبر بتثبّت المعلومة أطول من المذاكرة المكثفة مرة واحدة (Cepeda وزملاؤه، ٢٠٠٦).</li>
+  <li><b>الاسترجاع النشط:</b> إنك تحاول تفتكر قبل ما تشوف الإجابة أقوى من إعادة القراية (Roediger وKarpicke، ٢٠٠٦).</li>
+  <li><b>خلط المواقف:</b> تمرين أنواع متلخبطة بيعلمك تختار الصح، مش تكرر وبس (Rohrer وTaylor، ٢٠٠٧).</li>
+  <li><b>التوليد:</b> اللي بتكتبه بنفسك بتفتكره أحسن (Slamecka وGraf، ١٩٧٨).</li>
+  <li><b>صورة وكلمة:</b> ربط المعلومة بصورة أو رمز بيسهّل استدعاءها.</li></ul></div></details>
+</section>
+</main>
+
+<div class="sheet" id="sheet"><div class="panel"><div class="prow"><button class="btn done" id="pDone">✓ تم</button><h3 id="pTitle"></h3></div><div class="wheel" id="wheel"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const APP_V=1;
+const NEEDS=[
+ {id:"n1",need:"بسوق بالليل كتير",feat:"طبقة القيادة الليلية",line:"هتقلل الإبهار من نور العربيات اللي جاية قدامك."},
+ {id:"n2",need:"قاعد على الشاشة طول اليوم",feat:"طبقة الضوء الأزرق",line:"انعكاس أقل وعينك أريح آخر اليوم."},
+ {id:"n3",need:"مقاسي عالي والعدسة تخينة",feat:"معامل انكسار عالي",line:"أنحف وأخف، وعينك تبان طبيعية من برا."},
+ {id:"n4",need:"الأطراف مش واضحة في القديمة",feat:"فري فورم",line:"الصورة واضحة لحد الأطراف، مش في النص بس."},
+ {id:"n5",need:"بقعد في الشمس كتير",feat:"فوتوكروميك",line:"تغمق في الشمس وتفتح جوه، نظارة واحدة بدل اتنين."},
+ {id:"n6",need:"بخدش النظارة بسرعة",feat:"طبقة ضد الخدش",line:"تعيش معاك أطول وما تتعبش منها."}
+];
+const VARIANTS=[
+ ["أنا مندوب وبسافر بالعربية بالليل","n1"],["الأنوار بالليل بتزغلل عيني وأنا سايق","n1"],
+ ["أنا موظف وقاعد على الكمبيوتر ٨ ساعات","n2"],["عيني بتتعب من الموبايل آخر اليوم","n2"],
+ ["مقاسي ‎-6 والنظارة تقيلة على مناخيري","n3"],["عدستي القديمة كانت باينة تخينة من الجنب","n3"],
+ ["لما ببص على الجنب الصورة بتغبش","n4"],["عايز رؤية أوسع وأوضح","n4"],
+ ["شغلي برا في الشمس وبشيل نظارتين","n5"],["بنسى نظارة الشمس دايمًا","n5"],
+ ["عندي عيال وبتتخدش مني كل شوية","n6"],["نظارتي القديمة اتخدشت في شهرين","n6"]
+];
+const CORE=[
+ {id:"c1",t:"السكة",q:"إيه المحطات التلاتة بالترتيب؟",a:"<div class='say'>١ ❓ سؤال واحد عن استخدامه<br>٢ 🔗 ميزة واحدة مربوطة بإجابته<br>٣ ✋ توصية واضحة واسكت</div>"},
+ {id:"c2",t:"السكة",q:"إيه السؤال اللي تبدأ بيه مع أي عميل؟",a:"<div class='say'>بتستخدم النظارة أكتر في إيه؟ شاشة؟ سواقة؟ شغل؟</div><div class='say'>إيه أكتر حاجة كانت مضايقاك في نظارتك القديمة؟</div>"},
+ {id:"c3",t:"السكة",q:"الميزة بتبدأها إزاي؟",a:"<div class='say'>طالما انت … ، العدسة دي هتـ …</div>قول الفايدة اللي هيحسها، مش اسم التقنية."},
+ {id:"c4",t:"السكة",q:"جملة التوصية، وبعدها تعمل إيه؟",a:"<div class='say'>أنا أنصحك بدي، وسعرها كذا.</div>وبعدها اسكت واستنى رده ✋"},
+ {id:"c5",t:"القواعد",q:"أقصى عدد مميزات تقوله في العرض كله؟",a:"<div class='say'>٣ مميزات بس ⭐</div>الباقي يفضل في دماغك لحد ما العميل يسأل."},
+ {id:"c6",t:"القواعد",q:"لو دماغك اتزحمت واتشليت، تقول إيه؟",a:"<div class='say'>خليني أسألك سؤال واحد عشان أختارلك صح…</div>وارجع للمحطة ١ 🛟"},
+ {id:"c7",t:"القواعد",q:"ممنوع تقول إيه عن طبقة الضوء الأزرق؟",a:"ما تقولش إنها بتحمي العين من الضرر، لأن الأبحاث ما أثبتتش ده.<div class='say'>قول: انعكاس أقل وراحة مع الشاشة.</div>"},
+ {id:"c8",t:"القواعد",q:"إمتى تطلّع كل معلوماتك الفنية؟",a:"لما العميل يسأل «ليه دي أغلى؟»، وفي جملتين بس 💪"},
+ {id:"c9",t:"التسليم",q:"قبل الدفع، تجهّز توقع العميل بإيه؟",a:"<div class='say'>أول ٣ لـ٧ أيام هتحس فرق بسيط، وده طبيعي لأن العدسة متفصلة على مقاسك.</div>"},
+ {id:"c10",t:"التسليم",q:"لو فيه تغيير كبير عن النظارة القديمة؟",a:"<div class='say'>نظارتك القديمة كان فيها كذا، فالجديدة هتحسها مختلفة الأول، وبعدها هترتاح أكتر.</div>"},
+ {id:"c11",t:"التسليم",q:"تتابع مع العميل إمتى وإزاي؟",a:"في اليوم التاني برسالة واتساب:<div class='say'>إزاي النظارة معاك؟ الإحساس ده طبيعي لحد يوم كذا.</div>"},
+ {id:"c12",t:"القياس",q:"عدسة ديجيتال أو فري فورم: الارتفاع فين والبانتو إيه؟",a:"<div class='say'>الارتفاع على مركز الحدقة، والبانتو تكتبه الفعلي، والمصنع يعوّض.</div>"},
+ {id:"c13",t:"القياس",q:"عدسة ستوك جاهزة: تعمل إيه في الارتفاع؟",a:"<div class='say'>تنزّل ١ مم لكل ٢° بانتو، ومن غير ما تكتب البانتو.</div>"},
+ {id:"c14",t:"القياس",q:"الارتفاع مختلف بين العينين ٢ أو ٣ مم؟",a:"ظبّط الفريم الأول. ولو الفرق لسه موجود:<div class='say'>اكتب كل عين برقمها، ومن غير متوسط أبدًا.</div>"},
+ {id:"c15",t:"القياس",q:"معادلة المنشور المستحث؟",a:"<div class='say'>المنشور = القوة × المسافة بالسنتيمتر</div>والعين بتتحمل فرق رأسي حوالي ٠.٥Δ بس."},
+ {id:"c16",t:"القياس",q:"العميل بيقول «ضغط في عين واحدة». أول حاجة تشك فيها؟",a:"فرق رأسي بين العينين من تنزيل الارتفاع مع اختلاف المقاس، أو مسافة حدقة أحادية غلط."}
+];
+const NCARDS=NEEDS.map(n=>({id:"k"+n.id,t:"الميزة",need:n.id,q:`العميل قال: «${n.need}». الميزة إيه؟ والجملة إيه؟`}));
+const CARDS=[...CORE,...NCARDS];
+const INT=[0,1,3,7,14,30,60];
+const MAPS=[
+ ["❓","المحطة ١: السؤال","<p>سؤال واحد مفتوح عن حياته، مش عن العدسة. اسمع للآخر، وخد كلمة من إجابته تبني عليها.</p><div class='say'>بتستخدم النظارة أكتر في إيه؟</div>"],
+ ["🔗","المحطة ٢: الميزة","<p>ميزة واحدة بتبدأ بكلامه هو، وقول الفايدة اللي هيحسها مش اسم التقنية.</p><div class='say'>طالما انت … ، العدسة دي هتـ …</div>"],
+ ["✋","المحطة ٣: التوصية","<p>جملة فيها ثقة، وبعدها سكوت. السكوت ده وقت العميل يفكر.</p><div class='say'>أنا أنصحك بدي، وسعرها كذا.</div>"],
+ ["🗺️","احتياج العميل ← الميزة",null],
+ ["🚫","الممنوعات","<ul><li>تشرح كل المواصفات مرة واحدة.</li><li>تبدأ بالسعر أو بالتقنية قبل ما تسأل.</li><li>تقول وعود مش مثبتة.</li><li>تكمّل كلام بعد التوصية.</li></ul>"],
+ ["🛟","لو اتشليت","<div class='say'>خليني أسألك سؤال واحد عشان أختارلك صح…</div><p>وارجع للمحطة ١.</p>"],
+ ["🤝","التسليم قبل الدفع","<ul><li>جهّز التوقع: أول ٣ لـ٧ أيام فرق بسيط.</li><li>نبّه على أي تغيير كبير عن القديمة.</li><li>حدد ميعاد مراجعة بعد أسبوع.</li><li>رسالة متابعة في اليوم التاني.</li></ul>"],
+ ["💪","ميزتك انت","<p>فهمك الفني أقوى من أي حد جديد. طلّعه لما العميل يسأل «ليه دي أغلى؟»، وفي جملتين.</p>"]
+];
+const CHECKS=["ظبطت الفريم: مستوي وبالبانتو النهائي","مسافة الحدقة لكل عين لوحدها","الارتفاع لكل عين لوحدها، من غير متوسط","لو الوش مش متماثل: أكدت بعلامة على الديمو","عرفت نوع العدسة: ستوك ولا ديجيتال","طريقة تعويض واحدة بس","قارنت البيز كيرف بالقديمة ونبّهت العميل","قلت سكريبت التسليم قبل الدفع"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const pad2=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())};
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY="sales-track-v1";
+let S={box:{},due:{},mine:{},streak:{last:"",n:0},rem:{h:9,m:0,on:false},chk:{},best:{drill:0,rush:0}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display="none",2600)};
+const isDue=c=>!S.due[c.id]||S.due[c.id]<=today();
+const NEW_PER_DAY=8;
+const dueList=()=>{const d=CARDS.filter(isDue);return [...d.filter(c=>S.box[c.id]),...d.filter(c=>!S.box[c.id]).slice(0,Math.max(0,NEW_PER_DAY-newToday()))]};
+const newToday=()=>S.nd&&S.nd.d===today()?S.nd.n:0;
+const needOf=id=>NEEDS.find(n=>n.id===id);
+
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0);
+ if(v==="home")renderHome();if(v==="review")startReview();if(v==="drill")startDrill(false);if(v==="rush")startDrill(true);
+ if(v==="mine")renderMine();if(v==="set")renderSet();if(v!=="drill"&&v!=="rush")stopTimer()}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("home").addEventListener("click",()=>go("home"));
+
+function bumpStreak(){const t=today();if(S.streak.last===t)return;S.streak.n=S.streak.last===addDays(t,-1)?S.streak.n+1:1;S.streak.last=t;save()}
+function renderHome(){const due=dueList().length;
+ $("sDue").textContent=ar(due);
+ const alive=S.streak.last===today()||S.streak.last===addDays(today(),-1);$("sStreak").textContent=ar(alive?S.streak.n:0);
+ $("sMaster").textContent=ar(CARDS.filter(c=>(S.box[c.id]||0)>=4).length);
+ $("dueTxt").textContent=due?`${ar(due)} كارت مستنيينك`:"خلّصت مراجعة النهارده ✅ تقدر تتمرن عادي";
+ $("dots").innerHTML=CARDS.map(c=>`<i class="b${Math.min(4,S.box[c.id]||0)}"></i>`).join("");
+ $("remTxt").textContent=S.rem.on?`كل يوم ${ar(pad2(S.rem.h))}:${ar(pad2(S.rem.m))}`:"ميعاد التذكير"}
+
+// review (spaced repetition + active recall)
+let RQ=[],RI=0,ROK=0;
+function startReview(){let due=dueList();
+ if(!due.length){$("rProg").textContent="";$("rBox").textContent="";$("rCard").innerHTML=`<div class="q">خلّصت مراجعة النهارده ✅</div><p class="note">الكروت هترجعلك في ميعادها. لو عايز تقوّي نفسك أكتر، روح للتمرين.</p><button class="btn" data-x="drill">🎯 تمرين المواقف</button>`;$("rCard").querySelector("[data-x]").onclick=()=>go("drill");return}
+ CARDS.forEach(c=>delete c._again);RQ=shuffle(due);RI=0;ROK=0;showCard()}
+function ansOf(c){if(c.need){const n=needOf(c.need);const m=S.mine[n.id];return `<b>${esc(n.feat)}</b><div class="say">${esc(n.line)} أنا أنصحك بدي، وسعرها كذا.</div>${m?`<div class="note">✍️ جملتك:</div><div class="say">${esc(m)}</div>`:`<div class="note">💡 اكتب جملتك انت من «جملي أنا».</div>`}`}return c.a}
+function showCard(){if(RI>=RQ.length){bumpStreak();$("rProg").textContent="";$("rBox").textContent="";
+  $("rCard").innerHTML=`<div class="q">برافو 👏 خلّصت المراجعة</div><p>افتكرت ${ar(ROK)} من ${ar(RQ.length)} من أول مرة.</p><button class="btn" data-x="1">🏠 الرئيسية</button>`;$("rCard").querySelector("[data-x]").onclick=()=>go("home");return}
+ const c=RQ[RI];$("rProg").textContent=`كارت ${ar(RI+1)} من ${ar(RQ.length)}`;$("rBox").textContent=S.box[c.id]?`المستوى ${ar(S.box[c.id])}`:"كارت جديد 🆕";
+ $("rCard").innerHTML=`<span class="tag">${esc(c.t)}</span><div class="q">${esc(c.q)}</div><textarea id="rTry" placeholder="قولها بصوت عالي أو اكتبها هنا قبل ما تشوف الإجابة"></textarea><button class="btn" id="rShow">ورّيني الإجابة 👀</button><div class="ans" id="rAns">${ansOf(c)}<div class="grades"><button class="g0" data-g="0">نسيت<small>تاني النهارده</small></button><button data-g="1">صعبة<small>بكرة</small></button><button class="g2" data-g="2">سهلة<small>بعد ${ar(INT[Math.min(INT.length-1,(S.box[c.id]||0)+1)])} يوم</small></button></div></div>`;
+ $("rShow").onclick=()=>{$("rAns").classList.add("on");$("rShow").style.display="none"};
+ $("rAns").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(c,+b.dataset.g))}
+function grade(c,g){const b=S.box[c.id]||0;if(!b)S.nd={d:today(),n:newToday()+1};
+ if(g===0){S.box[c.id]=1;S.due[c.id]=today();if(!c._again){c._again=1;RQ.push(c)}}
+ else if(g===1){S.box[c.id]=Math.max(1,b);S.due[c.id]=addDays(today(),1);if(!c._again)ROK++}
+ else{const nb=Math.min(INT.length-1,b+1);S.box[c.id]=nb;S.due[c.id]=addDays(today(),INT[nb]);if(!c._again)ROK++}
+ save();RI++;showCard()}
+
+// drill (interleaving) + rush (timed)
+let DQ=[],DI=0,DS=0,DDone=false,RUSH=false,TT=null;
+const FEATS=NEEDS.map(n=>n.feat);
+function stopTimer(){clearInterval(TT);TT=null}
+function startDrill(r){RUSH=r;DQ=shuffle([...NEEDS.map(n=>[n.need,n.id]),...VARIANTS]).slice(0,10);DI=0;DS=0;$("tWrap").style.display=r?"block":"none";showQ()}
+function showQ(){stopTimer();DDone=false;const [say,id]=DQ[DI];const n=needOf(id);
+ $("dProg").textContent=`${RUSH?"⏱️ زحمة المحل":"🎯 تمرين"}: ${ar(DI+1)} من ${ar(DQ.length)}`;$("dScore").textContent=`✅ ${ar(DS)}`;
+ $("dCust").textContent="«"+say+"»";
+ $("dOpts").innerHTML=shuffle([n.feat,...shuffle(FEATS.filter(f=>f!==n.feat)).slice(0,3)]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("");
+ $("dFb").className="ans";$("dNext").style.display="none";
+ if(RUSH){let left=100;$("tBar").style.width="100%";TT=setInterval(()=>{left--;$("tBar").style.width=left+"%";if(left<=0){stopTimer();answer(null)}},100)}}
+function answer(btn){if(DDone)return;DDone=true;stopTimer();const [,id]=DQ[DI];const n=needOf(id);
+ document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===n.feat)x.classList.add("right")});
+ const ok=btn&&btn.dataset.o===n.feat;if(ok)DS++;else if(btn)btn.classList.add("wrong");
+ const m=S.mine[n.id];
+ $("dFb").innerHTML=`<b>${ok?"برافو، دي الصح 👏":btn?"الأنسب هنا: "+esc(n.feat):"⏰ الوقت خلص. الصح: "+esc(n.feat)}</b><div class="say">${esc(m||n.line+" أنا أنصحك بدي، وسعرها كذا.")}</div><div class="note">قولها بصوت عالي، وبعدها اسكت ✋</div>`;
+ $("dFb").className="ans on";$("dScore").textContent=`✅ ${ar(DS)}`;
+ $("dNext").textContent=DI<DQ.length-1?"التالي ⬅":"شوف النتيجة 🏁";$("dNext").style.display="block"}
+$("dOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)answer(b)});
+$("dNext").addEventListener("click",()=>{if(DI>=DQ.length){startDrill(RUSH);return}if(DI<DQ.length-1){DI++;showQ();return}
+ bumpStreak();const k=RUSH?"rush":"drill";const nb=DS>(S.best[k]||0);if(nb){S.best[k]=DS;save()}
+ $("dCust").textContent=`النتيجة: ${ar(DS)} من ${ar(DQ.length)}`;$("dOpts").innerHTML="";
+ $("dFb").innerHTML=nb?"🏆 رقم قياسي جديد!":`أحسن نتيجة ليك: ${ar(S.best[k]||0)}`;$("dFb").className="ans on";
+ $("dNext").textContent="العب تاني 🔁";DI=DQ.length});
+
+// map
+$("mapAcc").innerHTML=MAPS.map(m=>`<details><summary>${m[0]} ${esc(m[1])}</summary><div>${m[2]===null?`<table><thead><tr><th>العميل قال</th><th>الميزة</th></tr></thead><tbody>${NEEDS.map(n=>`<tr><td>${esc(n.need)}</td><td><b>${esc(n.feat)}</b><br><span class="note">${esc(n.line)}</span></td></tr>`).join("")}</tbody></table>`:m[2]}</div></details>`).join("");
+
+// mine
+function renderMine(){$("mineList").innerHTML=NEEDS.map(n=>`<details><summary>${esc(n.need)}</summary><div><div class="note">الميزة: <b>${esc(n.feat)}</b></div><div class="note">مثال: ${esc(n.line)}</div><textarea data-n="${n.id}" placeholder="اكتب جملتك: طالما انت … ، العدسة دي هتـ …">${esc(S.mine[n.id]||"")}</textarea></div></details>`).join("")}
+$("mineList").addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;const v=t.value.trim();if(v)S.mine[t.dataset.n]=v;else delete S.mine[t.dataset.n];save()});
+
+// checklist
+function renderChk(){$("chk").innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${S.chk[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}
+renderChk();
+$("chk").addEventListener("change",e=>{S.chk[e.target.dataset.i]=e.target.checked;save()});
+$("chkReset").addEventListener("click",()=>{S.chk={};save();renderChk();toast("✅ جاهز لعميل جديد")});
+
+// reminder + wheel picker
+const NATIVE=!!(window.Android&&Android.setReminder);
+function applyRem(){if(!NATIVE)return;try{if(S.rem.on)Android.setReminder(S.rem.h,S.rem.m);else Android.cancelReminder()}catch(e){toast("حصلت مشكلة في الإشعار")}}
+function renderSet(){$("cH").querySelector("span").textContent=ar(pad2(S.rem.h));$("cM").querySelector("span").textContent=ar(pad2(S.rem.m));$("cOn").querySelector("span").textContent=S.rem.on?"شغّال ✅":"مقفول";
+ $("remNote").textContent=NATIVE?"اختار ميعاد التذكير، والتطبيق هيفكرك كل يوم.":"الإشعار بيشتغل في تطبيق الـ APK بس. من المتصفح تقدر تتمرن عادي."}
+let pick=null;
+function openWheel(title,vals,cur,cb){pick={vals,cb,val:cur};$("pTitle").textContent=title;
+ const w=$("wheel");w.innerHTML=`<div class="pad"></div><div class="pad"></div>`+vals.map(v=>`<div data-v="${v}">${ar(pad2(v))}</div>`).join("")+`<div class="pad"></div><div class="pad"></div>`;
+ $("sheet").classList.add("on");const i=Math.max(0,vals.indexOf(cur));w.scrollTop=i*50;mark()}
+function mark(){const w=$("wheel");const i=Math.round(w.scrollTop/50);const v=pick.vals[Math.min(pick.vals.length-1,Math.max(0,i))];
+ w.querySelectorAll("[data-v]").forEach(d=>d.classList.toggle("sel",+d.dataset.v===v));if(v!==pick.val){pick.val=v;pick.cb(v)}}
+let st;$("wheel").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(mark,90)});
+$("pDone").addEventListener("click",()=>{mark();$("sheet").classList.remove("on");applyRem();save();renderSet()});
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("pDone").click()});
+$("cH").addEventListener("click",()=>openWheel("الساعة",[...Array(24).keys()],S.rem.h,v=>{S.rem.h=v;renderSet()}));
+$("cM").addEventListener("click",()=>openWheel("الدقيقة",[0,5,10,15,20,25,30,35,40,45,50,55],S.rem.m,v=>{S.rem.m=v;renderSet()}));
+$("cOn").addEventListener("click",()=>{if(!NATIVE){toast("الإشعار في تطبيق الـ APK بس");return}S.rem.on=!S.rem.on;save();applyRem();renderSet();toast(S.rem.on?`🔔 هفكرك كل يوم ${ar(pad2(S.rem.h))}:${ar(pad2(S.rem.m))}`:"اتقفل التذكير")});
+
+// backup
+$("bkCopy").addEventListener("click",async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ try{await navigator.clipboard.writeText(code);toast("✅ اتنسخ الكود، احفظه في مكان أمان")}catch(e){$("bkIn").value=code;$("bkIn").select();toast("انسخ الكود من الخانة")}});
+$("bkLoad").addEventListener("click",()=>{try{const x=JSON.parse(decodeURIComponent(escape(atob($("bkIn").value.trim()))));if(!x||typeof x.box!=="object")throw 0;S=Object.assign(S,x);save();renderChk();applyRem();toast("✅ رجع تقدّمك");go("home")}catch(e){toast("الكود مش صحيح، اتأكد إنك نسخته كامل")}});
+
+// updates
+async function checkUpd(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();
+ if(j.v>APP_V){$("badge").style.display="block";$("upd").dataset.notes=JSON.stringify(j.notes||[])}}catch(e){}}
+$("upd").addEventListener("click",async()=>{const has=$("badge").style.display==="block";
+ if(!has){toast("✅ عندك آخر إصدار");checkUpd();return}
+ const notes=JSON.parse($("upd").dataset.notes||"[]");
+ const ok=document.createElement("div");ok.className="sheet on";ok.innerHTML=`<div class="panel"><h3>🆕 الجديد في التحديث</h3><ul>${notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button class="btn" id="uNow">حدّث دلوقتي</button><button class="btn ghost" id="uLater">بعدين</button></div>`;document.body.appendChild(ok);
+ ok.querySelector("#uLater").onclick=()=>ok.remove();
+ ok.querySelector("#uNow").onclick=async()=>{try{localStorage.setItem("st-updated",JSON.stringify(notes));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()}});
+try{const u=JSON.parse(localStorage.getItem("st-updated")||"null");if(u){localStorage.removeItem("st-updated");setTimeout(()=>toast("✅ اتحدّث: "+u.join("، ")),400)}}catch(e){}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+checkUpd();renderHome();renderSet();applyRem();
+}
+</script>
+</body>
+</html>
