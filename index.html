@@ -26,7 +26,11 @@ main{padding:16px;max-width:720px;margin:0 auto}
 .stat b{display:block;font:800 26px Cairo;color:var(--lime)}.stat span{font-size:13px;color:var(--soft)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:112px;text-align:start;color:var(--ink);font:inherit;cursor:pointer}
-.tile .e{font-size:30px;display:block}.tile b{font-family:Cairo;font-size:17px;display:block}.tile small{color:var(--soft);font-size:13px}
+.tile .e{font-size:30px;display:block;height:64px;margin-bottom:4px}.tile .e img{height:64px;width:64px;object-fit:contain;filter:drop-shadow(0 6px 10px #0008)}.tile.big .e img{height:76px;width:76px}.tile.big .e{height:76px}
+.hero{width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin-bottom:14px;background:var(--card);position:relative}.hero img{width:100%;height:100%;object-fit:cover;display:block}.hero b{position:absolute;bottom:10px;right:14px;font:800 20px Cairo;text-shadow:0 2px 8px #000}
+.view.on{animation:vin .28s ease-out}@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tile,.btn,.opt,.grades button,.cell{transition:transform .12s ease}.tile:active,.btn:active,.opt:active,.grades button:active,.cell:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}.tile b{font-family:Cairo;font-size:17px;display:block}.tile small{color:var(--soft);font-size:13px}
 .tile.big{grid-column:1/-1;background:var(--lime);color:var(--limeInk);border:0}.tile.big small{color:var(--limeInk);opacity:.8}
 .back{background:none;border:0;color:var(--lime);font:600 16px "IBM Plex Sans Arabic";min-height:44px;padding:0;cursor:pointer;margin-bottom:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}
@@ -48,7 +52,7 @@ textarea{width:100%;min-height:76px;background:var(--bg);color:var(--ink);border
 .timer{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin:8px 0}.timer i{display:block;height:100%;background:var(--lime);width:100%}
 .rail{display:flex;margin:6px 0 16px;position:relative}
 .rail:before{content:"";position:absolute;top:30px;right:14%;left:14%;height:5px;background:var(--line);border-radius:3px}
-.stn{flex:1;text-align:center;position:relative}.stn .d{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;background:var(--lime);color:var(--limeInk);display:grid;place-items:center;font-size:26px}
+.stn{flex:1;text-align:center;position:relative}.stn .d{width:72px;height:72px;border-radius:50%;margin:0 auto 6px;background:var(--card2);border:2px solid var(--lime);color:var(--limeInk);display:grid;place-items:center;font-size:26px;overflow:hidden}.stn .d img{width:62px;height:62px;object-fit:contain}
 .stn b{font-family:Cairo;font-size:15px;display:block}.stn span{font-size:12px;color:var(--soft)}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
 summary{list-style:none;cursor:pointer;padding:14px 16px;font:700 17px Cairo;display:flex;gap:10px;align-items:center}
@@ -80,19 +84,20 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;borde
 </header>
 <main>
 <section class="view on" id="v-home">
+ <div class="hero"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033727_a3367579-8037-452d-bd01-4d3b79afb093.png" alt="" onerror="this.parentNode.style.display='none'"><b>٣ محطات… وبس 🚉</b></div>
  <div class="stats">
   <div class="stat"><b id="sDue">0</b><span>كروت النهارده</span></div>
   <div class="stat"><b id="sStreak">0</b><span>أيام متتالية 🔥</span></div>
   <div class="stat"><b id="sMaster">0</b><span>كروت اتحفظت</span></div>
  </div>
  <div class="tiles">
-  <button class="tile big" data-go="review"><span class="e">🔁</span><b>مراجعة النهارده</b><small id="dueTxt"></small></button>
-  <button class="tile" data-go="drill"><span class="e">🎯</span><b>تمرين المواقف</b><small>اختار الميزة الواحدة</small></button>
-  <button class="tile" data-go="rush"><span class="e">⏱️</span><b>زحمة المحل</b><small>١٠ ثواني لكل عميل</small></button>
-  <button class="tile" data-go="map"><span class="e">🧠</span><b>الخريطة</b><small>السكة والقواعد</small></button>
-  <button class="tile" data-go="mine"><span class="e">✍️</span><b>جملي أنا</b><small>بأسلوبك انت</small></button>
-  <button class="tile" data-go="fit"><span class="e">📏</span><b>القياس</b><small>ديجيتال ولا ستوك</small></button>
-  <button class="tile" data-go="set"><span class="e">🔔</span><b>الإشعار والحفظ</b><small id="remTxt">ميعاد التذكير</small></button>
+  <button class="tile big" data-go="review"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033727_6e7ff556-a278-4aaa-bc2d-6a76ba4fd7ba.png" alt="" loading="lazy" onerror="this.replaceWith('🔁')"></span><b>مراجعة النهارده</b><small id="dueTxt"></small></button>
+  <button class="tile" data-go="drill"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033641_ddb775d4-c643-47c6-8a06-eff9e8e52c06.png" alt="" loading="lazy" onerror="this.replaceWith('🎯')"></span><b>تمرين المواقف</b><small>اختار الميزة الواحدة</small></button>
+  <button class="tile" data-go="rush"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033753_aebf711a-9e86-42fb-ab56-a1977589e4f1.png" alt="" loading="lazy" onerror="this.replaceWith('⏱️')"></span><b>زحمة المحل</b><small>١٠ ثواني لكل عميل</small></button>
+  <button class="tile" data-go="map"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033642_f5d70f84-5e5b-4c71-886f-bd977a1cc3bf.png" alt="" loading="lazy" onerror="this.replaceWith('🧠')"></span><b>الخريطة</b><small>السكة والقواعد</small></button>
+  <button class="tile" data-go="mine"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033642_2f60cbbe-866d-49f7-abb1-293870e0b30d.png" alt="" loading="lazy" onerror="this.replaceWith('✍️')"></span><b>جملي أنا</b><small>بأسلوبك انت</small></button>
+  <button class="tile" data-go="fit"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033754_19cd9844-7a82-4096-942d-3b257426efaa.png" alt="" loading="lazy" onerror="this.replaceWith('📏')"></span><b>القياس</b><small>ديجيتال ولا ستوك</small></button>
+  <button class="tile" data-go="set"><span class="e"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033821_37c19239-59e2-40e6-ac4e-9621e6010685.png" alt="" loading="lazy" onerror="this.replaceWith('🔔')"></span><b>الإشعار والحفظ</b><small id="remTxt">ميعاد التذكير</small></button>
  </div>
  <div class="card" style="margin-top:14px"><h3>تقدّم الكروت</h3><div class="dots" id="dots" style="margin-top:8px"></div><p class="note" style="margin:8px 0 0">كل مربع كارت، وكل ما يفتح لونه يبقى محفوظ أكتر.</p></div>
 </section>
@@ -111,7 +116,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;borde
 
 <section class="view" id="v-map">
  <h2>السكة الثابتة</h2>
- <div class="rail"><div class="stn"><div class="d">❓</div><b>سؤال واحد</b><span>عن استخدامه</span></div><div class="stn"><div class="d">🔗</div><b>ميزة واحدة</b><span>مربوطة بإجابته</span></div><div class="stn"><div class="d">✋</div><b>توصية واسكت</b><span>وسيبه يرد</span></div></div>
+ <div class="rail"><div class="stn"><div class="d"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033727_a42aa124-bd00-4f4f-a520-72839daeb53a.png" alt="" onerror="this.replaceWith('❓')"></div><b>سؤال واحد</b><span>عن استخدامه</span></div><div class="stn"><div class="d"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033727_2c23bcfa-f479-4170-bebb-c533013b3857.png" alt="" onerror="this.replaceWith('🔗')"></div><b>ميزة واحدة</b><span>مربوطة بإجابته</span></div><div class="stn"><div class="d"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KZNi3bXcveCq3Mhip1zzeWiKei/hf_20261201_033641_096fbd00-6183-4ee1-9a77-3874e34165db.png" alt="" onerror="this.replaceWith('✋')"></div><b>توصية واسكت</b><span>وسيبه يرد</span></div></div>
  <div class="say">⭐ أقصى حاجة ٣ مميزات. الباقي يفضل في دماغك لحد ما العميل يسأل.</div>
  <div id="mapAcc"></div>
 </section>
@@ -156,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;borde
 
 <script>
 {
-const APP_V=1;
+const APP_V=2;
 const NEEDS=[
  {id:"n1",need:"بسوق بالليل كتير",feat:"طبقة القيادة الليلية",line:"هتقلل الإبهار من نور العربيات اللي جاية قدامك."},
  {id:"n2",need:"قاعد على الشاشة طول اليوم",feat:"طبقة الضوء الأزرق",line:"انعكاس أقل وعينك أريح آخر اليوم."},
@@ -224,11 +229,14 @@ const dueList=()=>{const d=CARDS.filter(isDue);return [...d.filter(c=>S.box[c.id
 const newToday=()=>S.nd&&S.nd.d===today()?S.nd.n:0;
 const needOf=id=>NEEDS.find(n=>n.id===id);
 
-function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0);
+function go(v,fromPop){if(!fromPop){if(v==="home")history.replaceState({v},"","#");else history.pushState({v},"","#"+v)}
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));scrollTo(0,0);
  if(v==="home")renderHome();if(v==="review")startReview();if(v==="drill")startDrill(false);if(v==="rush")startDrill(true);
  if(v==="mine")renderMine();if(v==="set")renderSet();if(v!=="drill"&&v!=="rush")stopTimer()}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-$("home").addEventListener("click",()=>go("home"));
+$("home").addEventListener("click",()=>{if(history.state&&history.state.v&&history.state.v!=="home")history.back();else go("home")});
+addEventListener("popstate",e=>go((e.state&&e.state.v)||"home",true));
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 function bumpStreak(){const t=today();if(S.streak.last===t)return;S.streak.n=S.streak.last===addDays(t,-1)?S.streak.n+1:1;S.streak.last=t;save()}
 function renderHome(){const due=dueList().length;
@@ -270,7 +278,7 @@ function showQ(){stopTimer();DDone=false;const [say,id]=DQ[DI];const n=needOf(id
  if(RUSH){let left=100;$("tBar").style.width="100%";TT=setInterval(()=>{left--;$("tBar").style.width=left+"%";if(left<=0){stopTimer();answer(null)}},100)}}
 function answer(btn){if(DDone)return;DDone=true;stopTimer();const [,id]=DQ[DI];const n=needOf(id);
  document.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===n.feat)x.classList.add("right")});
- const ok=btn&&btn.dataset.o===n.feat;if(ok)DS++;else if(btn)btn.classList.add("wrong");
+ const ok=btn&&btn.dataset.o===n.feat;if(ok){DS++;buzz(25)}else{buzz([40,60,40]);if(btn)btn.classList.add("wrong")}
  const m=S.mine[n.id];
  $("dFb").innerHTML=`<b>${ok?"برافو، دي الصح 👏":btn?"الأنسب هنا: "+esc(n.feat):"⏰ الوقت خلص. الصح: "+esc(n.feat)}</b><div class="say">${esc(m||n.line+" أنا أنصحك بدي، وسعرها كذا.")}</div><div class="note">قولها بصوت عالي، وبعدها اسكت ✋</div>`;
  $("dFb").className="ans on";$("dScore").textContent=`✅ ${ar(DS)}`;
@@ -329,7 +337,7 @@ $("upd").addEventListener("click",async()=>{const has=$("badge").style.display==
  ok.querySelector("#uNow").onclick=async()=>{try{localStorage.setItem("st-updated",JSON.stringify(notes));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()}});
 try{const u=JSON.parse(localStorage.getItem("st-updated")||"null");if(u){localStorage.removeItem("st-updated");setTimeout(()=>toast("✅ اتحدّث: "+u.join("، ")),400)}}catch(e){}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-checkUpd();renderHome();renderSet();applyRem();
+history.replaceState({v:"home"},"","#");checkUpd();renderHome();renderSet();applyRem();
 }
 </script>
 </body>
